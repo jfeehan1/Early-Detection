@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#061420" />
+    <meta name="description" content="A mobile-first Solana early-activity research scanner." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Alpha Radar</title>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div><p class="kicker">PROJECT ALPHA</p><h1>Early Activity Radar</h1></div>
+        <button id="refreshButton" class="round-button" aria-label="Refresh scan">&#8635;</button>
+      </header>
+
+      <section class="live-strip" aria-live="polite"><span id="liveDot" class="live-dot"></span><span id="scanStatus">Starting scan</span><span id="lastUpdated"></span></section>
+
+      <section class="hero-card">
+        <p class="kicker">HOW TO READ THIS</p>
+        <h2>Early activity first. Risk checks before action.</h2>
+        <p>Activity finds new buying pressure. The Risk Gauge looks for thin liquidity, heavy concentration, rapid price movement, and liquidity that is already falling. A <strong>*</strong> means holder concentration has not yet been checked.</p>
+        <div class="legend"><span><i class="activity-key"></i>Early Activity</span><span><i class="risk-key"></i>Risk Gauge</span><span><i class="warn-key"></i>Warning</span></div>
+      </section>
+
+      <section class="settings-card">
+        <div class="setting-line"><label for="minActivity">Minimum activity</label><output id="minActivityLabel">65</output></div>
+        <input id="minActivity" type="range" min="0" max="100" value="65" />
+        <div class="control-row"><label class="switch"><input id="autoRefresh" type="checkbox" checked /><span></span>Refresh every minute</label><button id="alertsButton" class="plain-button">Enable alerts</button></div>
+      </section>
+
+      <section class="warning-banner"><strong>Research, not a buy signal.</strong> No scanner can identify insiders, guarantee a gain, or make a new meme coin safe. A strong activity score can reverse within minutes.</section>
+
+      <section class="section-header"><div><p class="kicker">LIVE QUEUE</p><h2>New Solana pairs to investigate</h2><p id="queueSummary">Loading public market data...</p></div><span id="queueCount" class="queue-count">0</span></section>
+      <section id="feed" class="feed" aria-live="polite"></section>
+      <section id="emptyState" class="empty" hidden><h2>No strong activity signals yet</h2><p>That is normal. Let the scanner refresh or lower the minimum activity threshold.</p></section>
+    </main>
+
+    <dialog id="riskDialog">
+      <div class="modal-header"><div><p class="kicker">LIVE RISK CHECK</p><h2 id="riskTitle">Risk Gauge</h2></div><button id="closeRisk" class="round-button" aria-label="Close">&#215;</button></div>
+      <p id="riskIntro" class="modal-intro">Loading live holder concentration...</p>
+      <div id="riskContent"></div>
+      <p class="modal-note">Holder concentration is one clue, not proof. A large token account may be a liquidity pool or exchange wallet. Do not connect a wallet or trade based only on this screen.</p>
+    </dialog>
+
+    <template id="pairTemplate">
+      <article class="pair-card">
+        <div class="pair-top"><div class="token"><div class="token-icon"></div><div><h3 class="token-name"></h3><p class="token-meta"></p></div></div><span class="age-pill"></span></div>
+        <div class="score-grid"><div class="activity-score"><span>EARLY ACTIVITY</span><strong class="activity-value"></strong><small class="activity-label"></small></div><div class="risk-score"><span>RISK GAUGE</span><strong class="risk-value"></strong><small class="risk-label"></small></div></div>
+        <div class="meter"><span class="activity-meter"></span></div>
+        <p class="why-now"></p>
+        <div class="stat-grid"></div>
+        <div class="flags"></div>
+        <div class="card-footer"><button class="risk-button">Run live risk check</button><a class="chart-link" target="_blank" rel="noopener noreferrer">View chart &#8599;</a></div>
+      </article>
+    </template>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
